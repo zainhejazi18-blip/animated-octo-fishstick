@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download AssemblyPP</title>
+    <link rel="icon" type="image/jpeg" href="AssemblyPP.jpg">
+    <link rel="stylesheet" href="style.css">
+    <head>
+  <meta name="description" content="assemblypp is a lightweight 16-bit x86 real-mode macro pack for NASM and QEMU with 68 macros across 6 families under the MIT license.">
+  <meta name="robots" content="index, follow">
+</head>
+<body>
+    <img src="AssemblyPP.jpg" width="100">
+    <h1>AssemblyPP</h1>
+    <hr>
+    <h1>English library description</h1>
+    <p>assemblypp is a lightweight 16-bit x86 real-mode macro pack built for NASM and QEMU, grouping 68 macros into 6 organized families under the MIT license.
+
+It is designed to streamline low-level and boot-sector experiments by organizing macros into clear groups covering screen output and cursor control, keyboard input and tone output, data storage, arrays, arithmetic, bitwise operations, control flow, and boot sector, port I/O, memory, and power management.
+</p>
+<h1>Commands in AssemblyPP</h1>
+<table>
+      <thead>
+        <tr>
+          <th>Macro</th>
+          <th>Group</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group"><td colspan="3">Screen Output &amp; Keyboard Input (Confirmed Subset)</td></tr>
+        <tr><td><code>COLOR</code></td><td>Screen</td><td>Set screen foreground and background colors</td></tr>
+        <tr><td><code>AT</code></td><td>Screen</td><td>Move cursor to row and column coordinates</td></tr>
+        <tr><td><code>PRINTLN</code></td><td>Screen</td><td>Print text string followed by a new line</td></tr>
+        <tr><td><code>PRINTVAR</code></td><td>Screen</td><td>Print the value stored in a variable</td></tr>
+        <tr><td><code>NL</code></td><td>Screen</td><td>Output a newline</td></tr>
+        <tr><td><code>INPUT</code></td><td>Input</td><td>Prompt and read keyboard input into a variable</td></tr>
+        <tr><td><code>STR</code></td><td>Data</td><td>Define a string variable</td></tr>
+
+        <tr class="group"><td colspan="3">Control Flow — Conditions, Loops &amp; Routines (17 Macros)</td></tr>
+        <tr><td><code>LABEL</code></td><td>Control Flow</td><td>Define a jump target label</td></tr>
+        <tr><td><code>JUMP</code></td><td>Control Flow</td><td>Unconditional jump to a label</td></tr>
+        <tr><td><code>IFEQ</code></td><td>Control Flow</td><td>Branch when equal</td></tr>
+        <tr><td><code>IFNE</code></td><td>Control Flow</td><td>Branch when not equal</td></tr>
+        <tr><td><code>IFGT</code></td><td>Control Flow</td><td>Branch when greater than</td></tr>
+        <tr><td><code>IFLT</code></td><td>Control Flow</td><td>Branch when less than</td></tr>
+        <tr><td><code>IF_EQ</code></td><td>Control Flow</td><td>Start equal conditional block</td></tr>
+        <tr><td><code>IF_NE</code></td><td>Control Flow</td><td>Start not-equal conditional block</td></tr>
+        <tr><td><code>ENDIF</code></td><td>Control Flow</td><td>Close a conditional block</td></tr>
+        <tr><td><code>LOOP</code></td><td>Control Flow</td><td>Repeat instructions using loop counter</td></tr>
+        <tr><td><code>FOR</code></td><td>Control Flow</td><td>Start a counted loop</td></tr>
+        <tr><td><code>ENDFOR</code></td><td>Control Flow</td><td>End a counted loop</td></tr>
+        <tr><td><code>WHILE_NE</code></td><td>Control Flow</td><td>Loop while values are not equal</td></tr>
+        <tr><td><code>ENDWHILE</code></td><td>Control Flow</td><td>End a while loop</td></tr>
+        <tr><td><code>DEF</code></td><td>Control Flow</td><td>Define a callable routine</td></tr>
+        <tr><td><code>ENDDEF</code></td><td>Control Flow</td><td>End a routine definition</td></tr>
+        <tr><td><code>CALLFN</code></td><td>Control Flow</td><td>Call a defined routine</td></tr>
+
+        <tr class="group"><td colspan="3">Boot, Hardware &amp; Memory (11 Macros)</td></tr>
+        <tr><td><code>BOOT16</code></td><td>Boot / HW</td><td>Initialize 16-bit real-mode boot sector setup</td></tr>
+        <tr><td><code>SAVE</code></td><td>Boot / HW</td><td>Save state or data</td></tr>
+        <tr><td><code>LOAD</code></td><td>Boot / HW</td><td>Load state or data</td></tr>
+        <tr><td><code>POKE</code></td><td>Boot / HW</td><td>Write a value directly to memory</td></tr>
+        <tr><td><code>PEEK</code></td><td>Boot / HW</td><td>Read a value directly from memory</td></tr>
+        <tr><td><code>INB</code></td><td>Boot / HW</td><td>Read a byte from an I/O port</td></tr>
+        <tr><td><code>OUTB</code></td><td>Boot / HW</td><td>Write a byte to an I/O port</td></tr>
+        <tr><td><code>DISKREAD</code></td><td>Boot / HW</td><td>Read sectors from disk</td></tr>
+        <tr><td><code>HALT</code></td><td>Boot / HW</td><td>Halt CPU execution</td></tr>
+        <tr><td><code>REBOOT</code></td><td>Boot / HW</td><td>Reboot the machine</td></tr>
+        <tr><td><code>PADBOOT</code></td><td>Boot / HW</td><td>Pad boot sector to 512 bytes with boot signature</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="macro-docs">
+  <h2>Example</h2>
+  <pre><code>%include "assemblypp.inc"
+BOOT16
+COLOR 0x1, 0xF
+AT 1, 0
+PRINTLN "Demo boot"
+HALT
+PADBOOT</code></pre>
+</section>
+
+<section class="macro-docs">
+  <h2>About</h2>
+  <p>assemblypp is a 16-bit x86 real-mode macro pack for NASM and QEMU, released under the MIT license. It organizes 68 macros into 6 families covering screen output, keyboard input, data and math, bitwise logic, control flow, and boot and hardware operations.</p>
+</section>
+
+<section class="macro-docs">
+  <h2>Requirements</h2>
+  <ul>
+    <li><strong>NASM</strong> — Netwide Assembler to build flat 16-bit binary images.</li>
+    <li><strong>QEMU (Simulator for x86)</strong> — emulator (<code>qemu-system-i386</code>) to boot and test raw disk images.</li>
+    <li><strong>assemblypp</strong> — placed in the same directory as your assembly source file.</li>
+  </ul>
+</section>
+<hr>
+<h1>Download</h1>
+<a href="https://github.com/zainhejazi18-blip/AssemblyPP" target="_blank" rel="noopener">Download v1.0.0 in github</a>
+</body>
+<a href="http://reddit.com/r/AssemblyPP/" target="_blank" rel="noopener">Comminty</a>
+<hr>
+<p>Copyright (c) 2026 AssemblyPP. All rights reserved.
+Note: There is no official website to download the language; you can download it from GitHub.
+</p>
+</html>
